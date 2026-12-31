@@ -56,7 +56,7 @@ See [the Express-server-specific documentation](./notes/modular-server.md) for u
 
 ### Classic (Monolithic, old) Server ([Docker image](https://hub.docker.com/r/remotestorage/armadietto-monolithic))
 
-* Stores user documents in server file system
+* Stores user documents in server file system, or in a [Perkeep](https://perkeep.org) server (see [the Perkeep notes](./notes/perkeep-store.md))
 * Authenticates user with password
 * Longer history of production use
 * Doesn't support HTTP Range Requests (Safari refuses to play video files directly)

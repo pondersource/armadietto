@@ -53,7 +53,13 @@ const remoteStorageServer = {
     }
 
     process.umask(0o077);
-    const store = new Armadietto.FileTree({ path: conf.storage_path, lock_timeout_ms: conf.lock_timeout_ms, lock_stale_after_ms: conf.lock_stale_after_ms });
+    const storeOptions = { path: conf.storage_path, lock_timeout_ms: conf.lock_timeout_ms, lock_stale_after_ms: conf.lock_stale_after_ms };
+    const store = conf.perkeep
+      ? new Armadietto.Perkeep({
+        ...storeOptions,
+        perkeep: { ...conf.perkeep, password: process.env.PERKEEP_PASSWORD || conf.perkeep.password }
+      })
+      : new Armadietto.FileTree(storeOptions);
     const server = new Armadietto({
       basePath: conf.basePath,
       store,
