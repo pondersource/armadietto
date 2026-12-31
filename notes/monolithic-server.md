@@ -49,6 +49,9 @@ implementation out of the box (redis storage backend is on the way in
   own individual file. Content and metadata are stored in separate files so the
   content does not need base64-encoding and can be hand-edited. Must only be run
   using a single server process.
+* `Armadietto.Perkeep` - Keeps documents in a [Perkeep](https://perkeep.org) server,
+  see [the Perkeep notes](./perkeep-store.md). Must only be run using a single
+  server process.
 
 All the backends support the same set of features, including the ability to
 store arbitrary binary data with content types and modification times.
